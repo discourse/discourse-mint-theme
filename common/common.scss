@@ -9,6 +9,10 @@
 
 :root {
   --d-input-border-radius: var(--mint-border-radius);
+}
+
+:root,
+body {
   --d-nav-underline-height: 0;
 }
 
@@ -126,7 +130,7 @@ a {
   text-transform: uppercase;
   border: 2px solid var(--tertiary);
 
-  .fa {
+  .d-icon {
     color: var(--secondary);
   }
 
@@ -137,10 +141,16 @@ a {
     transition: all 0.3s linear;
     border-radius: var(--mint-border-radius);
 
-    .fa {
+    .d-icon {
       color: var(--secondary);
     }
   }
+}
+
+#create-topic.d-combo-button-button,
+.d-combo-button.--has-menu .d-combo-button-button {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .open .grippie {
@@ -248,7 +258,9 @@ a {
   color: var(--secondary);
   background: var(--tertiary-hover);
 
-  .fa {
+  // Out-scores the `.btn:hover .d-icon` rule above, which would otherwise paint
+  // the icon --tertiary-hover on a --tertiary-hover background.
+  .d-icon {
     color: var(--secondary);
   }
 }
@@ -267,16 +279,22 @@ a {
   text-transform: uppercase;
   border: 1px solid var(--tertiary);
 
-  .fa {
+  --d-button-default-icon-color: var(--secondary);
+
+  .d-icon {
     color: var(--secondary);
     transition: all 0.3s linear;
   }
 
   &.is-active {
-    .fa {
+    .d-icon {
       color: var(--tertiary);
     }
   }
+}
+
+#topic-footer-buttons .boards-add-from-topic-button.is-on-board .d-icon {
+  color: var(--secondary);
 }
 
 .btn-primary {
@@ -313,7 +331,7 @@ a:hover {
 .image-upload-controls .btn-default {
   border: 1px solid var(--secondary);
 
-  .fa {
+  .d-icon {
     color: var(--secondary);
   }
 }
